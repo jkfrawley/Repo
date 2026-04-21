@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Jess Frawley — UI/UX Designer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Gloria+Hallelujah&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1a14;
+      --paper: #f2ede0;
+      --paper-dark: #e8e2d0;
+      --muted: #5a5448;
+      --grid: rgba(100, 90, 60, 0.15);
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Gloria Hallelujah', cursive;
+      font-size: 18px;
+      line-height: 1.5;
+      /* Grid paper background */
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      min-height: 100vh;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────── */
+    nav {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 2rem 3rem 1rem;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .logo-name {
+      font-family: 'Special Elite', monospace;
+      font-size: 1.1rem;
+      line-height: 1.2;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .logo-title {
+      font-family: 'Special Elite', monospace;
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+      padding-top: 0.4rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover { opacity: 0.5; }
+    .nav-links .active {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 2px;
+    }
+
+    /* ─── HERO HEADER ─────────────────────────────────── */
+    .page-header {
+      padding: 3rem 3rem 2rem;
+      border-bottom: 2px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .page-header h1 {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(3rem, 7vw, 5rem);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .page-header p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 300px;
+      text-align: right;
+      line-height: 1.5;
+    }
+
+    /* ─── MAIN CONTENT ────────────────────────────────── */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 260px);
+    }
+
+    /* ─── FORM SIDE ───────────────────────────────────── */
+    .form-side {
+      padding: 3rem;
+      border-right: 2px solid var(--ink);
+    }
+
+    .form-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.4rem;
+      color: var(--ink);
+    }
+
+    .form-group {
+      margin-bottom: 1.6rem;
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid var(--ink);
+      padding: 0.5rem 0.25rem;
+      font-family:'Gloria Hallelujah', cursive;
+      font-size: 1.1rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--muted);
+      opacity: 0.6;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+      border-bottom: 2.5px solid var(--ink);
+      background: rgba(255,255,255,0.2);
+    }
+
+    .form-textarea {
+      resize: none;
+      height: 120px;
+      display: block;
+    }
+
+    .form-select {
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .form-select option { background: var(--paper); color: var(--ink); }
+
+    /* Two-column row */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    /* Submit button */
+    .btn-submit {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.75rem 2rem;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 2px solid var(--ink);
+      cursor: pointer;
+      border-radius: 2px;
+      transform: rotate(-0.4deg);
+      transition: transform 0.2s, background 0.2s;
+      margin-top: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-submit:hover {
+      transform: rotate(0.3deg) scale(1.03);
+      background: var(--muted);
+      border-color: var(--muted);
+    }
+
+    /* Success message (hidden by default) */
+    .success-msg {
+      display: none;
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* ─── INFO SIDE ───────────────────────────────────── */
+    .info-side {
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .info-block h3 {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .info-block p,
+    .info-block a {
+      font-size: 1.1rem;
+      color: var(--muted);
+      text-decoration: none;
+      display: block;
+      line-height: 1.6;
+      transition: color 0.2s;
+    }
+
+    .info-block a:hover { color: var(--ink); }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .info-item a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: color 0.2s;
+    }
+
+    .info-item a:hover { color: var(--ink); }
+
+    /* Divider line (hand-drawn feel) */
+    .sketch-divider {
+      border: none;
+      border-top: 1.5px solid var(--ink);
+      opacity: 0.25;
+      margin: 0;
+    }
+
+    /* Availability badge */
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 2px solid var(--ink);
+      border-radius: 30px;
+      padding: 0.3rem 1rem;
+      font-size: 0.95rem;
+      transform: rotate(-0.5deg);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4a7c4e;
+      flex-shrink: 0;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* SVG envelope doodle */
+    .doodle-area {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 1rem;
+    }
+
+    .doodle-area svg {
+      width: 180px;
+      opacity: 0.7;
+    }
+
+    /* ─── FOOTER ──────────────────────────────────────── */
+    footer {
+      border-top: 2px solid var(--ink);
+      padding: 1.25rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+
+    .footer-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Caveat', cursive;
+      font-size: 1rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-item:hover { color: var(--ink); }
+
+    /* ─── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav, .page-header, .form-side, .info-side, footer {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+      .page-header { flex-direction: column; gap: 0.75rem; }
+      .page-header p { text-align: left; }
+      .contact-layout { grid-template-columns: 1fr; }
+      .form-side { border-right: none; border-bottom: 2px solid var(--ink); }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .doodle-area { display: none; }
+      .nav-links { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div>
+      <a href="portfolio.html" class="logo-name">Jess<br>Frawley</a>
+      <div class="logo-title">UI/UX Designer</div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="portfolio.html">Work</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1>Let's talk</h1>
+    <p>Got a project in mind? I'd love to hear about it. Drop me a message below.</p>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="contact-layout">
+
+    <!-- FORM -->
+    <div class="form-side">
+      <form id="contactForm">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="name">Your Name</label>
+            <input class="form-input" type="text" id="name" placeholder="Jane Smith" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input class="form-input" type="email" id="email" placeholder="jane@example.com" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="subject">What's this about?</label>
+          <select class="form-select" id="subject">
+            <option value="" disabled selected>Pick a topic...</option>
+            <option value="project">New project</option>
+            <option value="freelance">Freelance work</option>
+            <option value="collab">Collaboration</option>
+            <option value="hello">Just saying hi</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="message">Your Message</label>
+          <textarea class="form-textarea" id="message" placeholder="Tell me about your project, timeline, budget — anything helps!" required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          Send it ✉
+        </button>
+        <p class="success-msg" id="successMsg">✓ Message sent! I'll get back to you soon.</p>
+
+      </form>
+    </div>
+
+    <!-- INFO -->
+    <div class="info-side">
+
+      <div class="info-block">
+        <h3>Availability</h3>
+        <div class="availability">
+          <span class="dot"></span>
+          Open to new projects
+        </div>
+      </div>
+
+      <hr class="sketch-divider" />
+
+      <div class="info-block">
+        <h3>Get in touch</h3>
+        <div class="info-item">✉ <a href="mailto:jkfrawleyy@gmail.com">jkfrawleyy@gmail.com</a></div>
+        <div class="info-item">🌐 <a href="#">@jessfrawley</a></div>
+        <div class="info-item">📍 <span>Minnesota</span></div>
+      </div>
+
+      <hr class="sketch-divider" />
+
+      <div class="info-block">
+        <h3>Response time</h3>
+        <p>I usually reply within 1–2 business days. For urgent work, mention it in your message!</p>
+      </div>
+
+      <hr class="sketch-divider" />
+
+      <div class="info-block">
+        <h3>What I work on</h3>
+        <p>UI/UX design · Branding · Illustration · Wireframing · Prototyping</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="mailto:jkfrawleyy@gmail.com" class="footer-item">
+      <span>✉</span> jkfrawleyy@gmail.com
+    </a>
+    <a href="#" class="footer-item">
+      <span>🌐</span> @jessfrawley
+    </a>
+  </footer>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('successMsg').style.display = 'block';
+      this.reset();
+      setTimeout(() => {
+        document.getElementById('successMsg').style.display = 'none';
+      }, 5000);
+    });
+  </script>
+
+</body>
+</html>

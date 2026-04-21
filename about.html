@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Jess Frawley — UI/UX Designer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Gloria+Hallelujah&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1a14;
+      --paper: #f2ede0;
+      --paper-dark: #e8e2d0;
+      --muted: #5a5448;
+      --grid: rgba(100, 90, 60, 0.15);
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Gloria Hallelujah', cursive;
+      font-size: 18px;
+      line-height: 1.5;
+      /* Grid paper background */
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      min-height: 100vh;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────── */
+    nav {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 2rem 3rem 1rem;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .logo-name {
+      font-family: 'Special Elite', monospace;
+      font-size: 1.1rem;
+      line-height: 1.2;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .logo-title {
+      font-family: 'Special Elite', monospace;
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+      padding-top: 0.4rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover { opacity: 0.5; }
+    .nav-links .active {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 2px;
+    }
+
+    /* ─── PAGE HEADER ─────────────────────────────────── */
+    .page-header {
+      padding: 3rem 3rem 2.5rem;
+      border-bottom: 2px solid var(--ink);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 2rem;
+    }
+
+    .page-header h1 {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(3rem, 7vw, 5rem);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .page-header p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 280px;
+      text-align: right;
+      line-height: 1.6;
+    }
+
+    /* ─── INTRO STRIP ─────────────────────────────────── */
+    .intro-strip {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .portrait-box {
+      width: 260px;
+      border-right: 2px solid var(--ink);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .portrait-box svg {
+      width: 160px;
+    }
+
+    .portrait-caption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+    }
+
+    .intro-text {
+      padding: 2.5rem 3rem;
+    }
+
+    .intro-text h2 {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .intro-text p {
+      font-size: 1.2rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 1rem;
+      max-width: 560px;
+    }
+
+    .intro-text p:last-child { margin-bottom: 0; }
+
+    /* ─── THREE COLUMNS ───────────────────────────────── */
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .col-block {
+      padding: 2rem 2.5rem;
+      border-right: 2px solid var(--ink);
+    }
+
+    .col-block:last-child { border-right: none; }
+
+    .col-block h3 {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Skills list */
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .skill-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    .skill-dot {
+      width: 6px;
+      height: 6px;
+      border: 1.5px solid var(--ink);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Tools tags */
+    .tool-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tool-tag {
+      font-family: 'Gloria Hallelujah', cursive;
+      font-size: 0.9rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 20px;
+      padding: 0.15rem 0.75rem;
+      color: var(--ink);
+      transform: rotate(-0.3deg);
+    }
+
+    .tool-tag:nth-child(even) { transform: rotate(0.4deg); }
+
+    /* Fun facts */
+    .fun-facts {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .fun-fact {
+      display: flex;
+      gap: 0.6rem;
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .fact-icon { flex-shrink: 0; font-size: 1rem; }
+
+
+    /* Circle on the line */
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.15rem;
+      top: 8px;
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--paper);
+    }
+
+    .timeline-year {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .timeline-role {
+      font-family: 'Gloria Hallelujah', cursive;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.1rem;
+    }
+
+    .timeline-place {
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    /* ─── QUOTE STRIP ─────────────────────────────────── */
+    .quote-strip {
+      padding: 2.5rem 3rem;
+      border-bottom: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .quote-mark {
+      font-family: 'Special Elite', monospace;
+      font-size: 6rem;
+      color: var(--ink);
+      opacity: 0.12;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: -1rem;
+    }
+
+    blockquote {
+      font-family: 'Gloria Hallelujah', cursive;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.5;
+      text-align: center;
+      max-width: 600px;
+    }
+
+    /* ─── CTA STRIP ───────────────────────────────────── */
+    .cta-strip {
+      padding: 2.5rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-strip p {
+      font-size: 1.3rem;
+      color: var(--muted);
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.65rem 1.5rem;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 2px solid var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      border-radius: 2px;
+      transform: rotate(-0.5deg);
+      transition: transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { transform: rotate(0.4deg) scale(1.03); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      padding: 0.65rem 1.5rem;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 2px solid var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      border-radius: 2px;
+      transform: rotate(0.4deg);
+      transition: transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover { transform: rotate(-0.3deg) scale(1.03); }
+
+    /* ─── FOOTER ──────────────────────────────────────── */
+    footer {
+      border-top: 2px solid var(--ink);
+      padding: 1.25rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+
+    .footer-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Gloria Hallelujah', cursive;
+      font-size: 1rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-item:hover { color: var(--ink); }
+
+    /* ─── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav, .page-header, .intro-text, .timeline-section, .quote-strip, .cta-strip, footer {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+      .page-header { grid-template-columns: 1fr; }
+      .page-header p { text-align: left; }
+      .intro-strip { grid-template-columns: 1fr; }
+      .portrait-box { width: 100%; border-right: none; border-bottom: 2px solid var(--ink); flex-direction: row; padding: 1.5rem; }
+      .three-col { grid-template-columns: 1fr; }
+      .col-block { border-right: none; border-bottom: 2px solid var(--ink); }
+      .col-block:last-child { border-bottom: none; }
+      .quote-strip { flex-direction: column; gap: 0.5rem; }
+      .quote-mark { display: none; }
+      .nav-links { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div>
+      <a href="portfolio.html" class="logo-name">Jess<br>Frawley</a>
+      <div class="logo-title">UI/UX Designer</div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="portfolio.html">Work</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1>Nice to meet you</h1>
+    <p>A little bit about the person behind the sketchbook.</p>
+  </div>
+
+  <!-- INTRO STRIP -->
+  <div class="intro-strip">
+
+    <!-- Portrait illustration -->
+   <div class="portrait-box">
+    <img 
+    src="Professional Headshot.jpg" 
+    alt="Jess Frawley" 
+    style="
+      width: 160px;
+      height: 200px;
+      object-fit: cover;
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      transform: rotate(-0.5deg);
+    "
+    />
+    <p class="portrait-caption">Based in Minnesota</p>
+  </div>
+
+    <!-- Intro text -->
+    <div class="intro-text">
+      <h2>Hello, I'm Jess</h2>
+      <p>I'm a UI/UX designer based in Minnesota. I have a background in project management and a passion for creating thoughtful, human-centered digital experiences.</p>
+      <p>My design style leans heavily on sketchbooks and analog tools, I believe the best digital experiences start with a pen, some paper, and a lot of scribbling. There's something about the imperfection of a hand-drawn line that keeps designs feeling warm and real.</p>
+      <p>Currently pursuing my MBA, I’m focused on growing at the intersection of design, technology, and business, with the goal of building experiences that are not only functional, but genuinely meaningful.</p>
+    </div>
+
+  </div>
+
+  <!-- THREE COLUMNS: Skills / Tools / Fun Facts -->
+  <div class="three-col">
+
+    <div class="col-block">
+      <h3>What I do</h3>
+      <ul class="skill-list">
+        <li><span class="skill-dot"></span> UI / UX Design</li>
+        <li><span class="skill-dot"></span> Wireframing</li>
+        <li><span class="skill-dot"></span> Prototyping</li>
+        <li><span class="skill-dot"></span> Illustration</li>
+        <li><span class="skill-dot"></span> Brand Identity</li>
+        <li><span class="skill-dot"></span> Design Systems</li>
+        <li><span class="skill-dot"></span> User Research</li>
+      </ul>
+    </div>
+
+    <div class="col-block">
+      <h3>Tools I use</h3>
+      <div class="tool-tags">
+        <span class="tool-tag">Figma</span>
+        <span class="tool-tag">Procreate</span>
+        <span class="tool-tag">Notion</span>
+        <span class="tool-tag">VS Code</span>
+        <span class="tool-tag">Jira</span>
+        <span class="tool-tag">Framer</span>
+        <span class="tool-tag">Illustrator</span>
+        <span class="tool-tag">HTML / CSS</span>
+        <span class="tool-tag">Miro</span>
+        <span class="tool-tag">Trello</span>
+      </div>
+    </div>
+
+    <div class="col-block">
+      <h3>A few fun facts</h3>
+      <ul class="fun-facts">
+        <li class="fun-fact"><span class="fact-icon">🌿</span> I own 27 houseplants (and counting)</li>
+        <li class="fun-fact"><span class="fact-icon">🐈</span> My cats are named Roo and Kanga </li>
+        <li class="fun-fact"><span class="fact-icon">✏️</span> I fill a sketchbook every 6 weeks</li>
+        <li class="fun-fact"><span class="fact-icon">☕</span> Oat latte, always</li>
+        <li class="fun-fact"><span class="fact-icon">🏔️</span> I love hiking</li>
+        <li class="fun-fact"><span class="fact-icon">📚</span> Currently reading: Doungen Crawler Carl</li>
+      </ul>
+    </div>
+
+  </div>
+  <!-- QUOTE -->
+  <div class="quote-strip">
+    <span class="quote-mark">"</span>
+    <blockquote>Good design isn't just how it looks... it's how it makes you feel.</blockquote>
+    <span class="quote-mark">"</span>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-strip">
+    <p>Want to work together?</p>
+    <div class="cta-buttons">
+      <a href="contact.html" class="btn-primary">Get in touch</a>
+      <a href="portfolio.html" class="btn-secondary">See my work</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="mailto:jkfrawleyy@gmail.com" class="footer-item">
+      <span>✉</span> jkfrawleyy@gmail.com
+    </a>
+    <a href="#" class="footer-item">
+      <span>🌐</span> @jessfrawley
+    </a>
+  </footer>
+
+</body>
+</html>

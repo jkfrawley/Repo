@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urgent360 — Jess Frawley</title>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Gloria+Hallelujah&family=Raleway:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:        #1a1a14;
+      --paper:      #f2ede0;
+      --paper-dark: #e8e2d0;
+      --muted:      #5a5448;
+      --grid:       rgba(100, 90, 60, 0.15);
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Gloria Hallelujah', cursive;
+      font-size: 16px;
+      line-height: 1.6;
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* ── NAV ────────────────────────────────────────── */
+    nav {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 2rem 3rem 1rem;
+      border-bottom: 2px solid var(--ink);
+    }
+    .logo-name {
+      font-family: 'Special Elite', monospace;
+      font-size: 1rem;
+      line-height: 1.3;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .logo-title {
+      font-family: 'Special Elite', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; padding-top: 0.4rem; }
+    .nav-links a {
+      text-decoration: none; color: var(--ink);
+      font-family: 'Raleway', sans-serif; font-size: 0.78rem;
+      font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 0.45; }
+    .nav-links .active { border-bottom: 2px solid var(--ink); padding-bottom: 2px; }
+
+    /* ── BREADCRUMB ─────────────────────────────────── */
+    .breadcrumb {
+      padding: 1rem 3rem;
+      border-bottom: 1.5px solid var(--ink);
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted);
+      display: flex; gap: 0.6rem; align-items: center;
+    }
+    .breadcrumb a { color: var(--muted); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--ink); }
+
+    /* ── HERO ───────────────────────────────────────── */
+    .project-hero {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      border-bottom: 2px solid var(--ink);
+      min-height: 420px;
+    }
+    .hero-left {
+      padding: 3rem;
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+      border-right: 2px solid var(--ink);
+    }
+    .project-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .tag {
+      font-family: 'Gloria Hallelujah', cursive;
+      font-size: 0.75rem;
+      border: 1.5px solid var(--ink); border-radius: 20px;
+      padding: 0.1rem 0.75rem;
+    }
+    .project-title {
+      font-family: 'Gloria Hallelujah', cursive;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 700; line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .project-subtitle {
+      font-size: 1rem; color: var(--muted);
+      max-width: 420px; line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .project-meta {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1rem; border-top: 1.5px solid var(--ink);
+      padding-top: 1.5rem;
+    }
+    .meta-label {
+      font-family: 'Raleway', sans-serif; font-size: 0.62rem;
+      font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+    .meta-value { font-family: 'Gloria Hallelujah', cursive; font-size: 0.9rem; }
+
+   .hero-right {
+      background: var(--paper-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      min-height: 420px;
+    }
+    .hero-right .placeholder-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+    .hero-right .placeholder-label p {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.5;
+      margin-top: 0.5rem;
+    }
+
+
+    /* ── STATS STRIP ────────────────────────────────── */
+    .overview-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-bottom: 2px solid var(--ink);
+    }
+    .stat-box { padding: 2rem 2.5rem; border-right: 2px solid var(--ink); }
+    .stat-box:last-child { border-right: none; }
+    .stat-number {
+      font-family: 'Gloria Hallelujah', cursive;
+      font-size: 2.6rem; font-weight: 700;
+      line-height: 1; margin-bottom: 0.25rem;
+    }
+    .stat-desc { font-size: 0.85rem; color: var(--muted); }
+
+    /* ── SHARED SECTION STYLES ──────────────────────── */
+    section { border-bottom: 2px solid var(--ink); }
+    .section-inner { padding: 3rem; }
+    .section-label {
+      font-family: 'Raleway', sans-serif; font-size: 0.68rem;
+      font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .section-label::after {
+      content: ''; flex: 1; height: 1.5px;
+      background: var(--ink); opacity: 0.2;
+    }
+    .section-heading {
+      font-family: 'Gloria Hallelujah', cursive;
+      font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem;
+    }
+    .section-body {
+      font-size: 0.95rem; color: var(--muted);
+      max-width: 680px; line-height: 1.8;
+    }
+    .section-body p + p { margin-top: 0.85rem; }
+
+    .two-col {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: start;
+    }
+    .three-col {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 2rem;
+    }
+    .two-col-wide {
+      display: grid; grid-template-columns: 1.2fr 1fr;
+      gap: 3rem; align-items: start;
+    }
+      /* ── Persona ──────────────────────────────────────── */
+    .persona-centered {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;  
+      text-align: left;  
+    }
+
+    .persona-caption {
+      font-family: 'Gloria Hallelujah', cursive;
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin-bottom: 1.5rem;
+    }
+
+    .persona-image {
+      width: 100%;
+      max-width: 900px; /* controls size */
+      margin-bottom: 1.5rem;
+      margin: 1.5rem auto; 
+    }
+
+    .persona-image img {
+      width: 100%;
+      height: auto; /* 🔑 THIS STOPS CROPPING */
+      object-fit: contain; /* 🔑 show full image */
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+    }
+
+    .persona-desc {
+      max-width: 600px;
+    }
+
+
+    /* ── CARDS ──────────────────────────────────────── */
+    .insight-card {
+      border: 2px solid var(--ink); border-radius: 4px;
+      padding: 1.25rem 1.5rem; background: rgba(255,255,255,0.2);
+      transition: transform 0.2s;
+    }
+    .insight-card:nth-child(odd)  { transform: rotate(-0.3deg); }
+    .insight-card:nth-child(even) { transform: rotate(0.3deg); }
+    .insight-card:hover { transform: rotate(0deg) scale(1.02); }
+    .insight-num {
+      font-family: 'Raleway', sans-serif; font-size: 0.62rem;
+      font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem;
+    }
+    .insight-text { font-size: 0.95rem; color: var(--ink); line-height: 1.5; }
+
+    /* ── SKETCH PLACEHOLDER BOX ─────────────────────── */
+    .sketch-box {
+      border: 2px solid var(--ink); border-radius: 4px;
+      background: var(--paper-dark);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; gap: 0.5rem;
+      padding: 2rem; min-height: 220px;
+      position: relative;
+    }
+    .sketch-box.tall { min-height: 320px; }
+    .sketch-box svg { opacity: 0.3; }
+    .sketch-box .box-label {
+      font-family: 'Raleway', sans-serif; font-size: 0.6rem;
+      font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted); opacity: 0.6;
+    }
+    .sketch-box::before, .sketch-box::after {
+      content: ''; position: absolute; width: 12px; height: 12px;
+    }
+    .sketch-box::before { top:-2px; left:-2px; border-top:3px solid var(--ink); border-left:3px solid var(--ink); }
+    .sketch-box::after  { bottom:-2px; right:-2px; border-bottom:3px solid var(--ink); border-right:3px solid var(--ink); }
+
+    /* Image inside sketch box */
+    .sketch-box img {
+      width: 100%; height: 100%;
+      object-fit: cover; border-radius: 2px;
+      position: absolute; top: 0; left: 0;
+    }
+    .testing-image {
+      background: var(--paper-dark); 
+      padding: 1.5rem;
+      overflow: hidden;
+    }
+
+    /* override the default sketch-box image behavior */
+    .testing-image img {
+      border: 2px solid var(--ink)rgba(0,0,0,0.8);
+      background: #FFFFFF;
+      padding: 0;
+      overflow: hidden;
+    }
+    .process-image {
+      background: var(--paper-dark);
+      padding: 0.75rem;
+      overflow: hidden;
+      background: #FFFFFF;
+      max-width: 900px; 
+      margin: 2rem auto 0 auto;
+}
+
+  .process-image img {
+    position: static !important;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+    /* ── PROCESS STEPS ──────────────────────────────── */
+    .process-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border: 2px solid var(--ink); border-radius: 4px;
+      margin-top: 2rem; overflow: hidden;
+    }
+    .step { padding: 1.5rem; border-right: 1.5px solid var(--ink); position: relative; }
+    .step:last-child { border-right: none; }
+    .step-num {
+      font-family: 'Raleway', sans-serif; font-size: 0.62rem;
+      font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem;
+    }
+    .step-name {
+      font-family: 'Gloria Hallelujah', cursive;
+      font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem;
+    }
+    .step-detail { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .step:not(:last-child)::after {
+      content: '→'; position: absolute;
+      right: -0.65rem; top: 50%; transform: translateY(-50%);
+      font-size: 1rem; color: var(--ink); z-index: 1;
+      background: var(--paper); padding: 0 2px;
+    }
+
+    /* ── SCREENS GALLERY ────────────────────────────── */
+    .final-desc {
+      max-width: 600px;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+
+   .final-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+  .final-gallery img {
+    width: 100%;
+    max-width: 1000px;   /* 👈 controls size */
+    height: auto;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    margin: 0 auto;      /* 👈 centers them */
+    display: block;
+  }
+
+    /* ── PULL QUOTE ─────────────────────────────────── */
+    .pull-quote {
+      padding: 3rem; display: flex;
+      align-items: center; gap: 1.5rem;
+      background: var(--paper-dark);
+      border-bottom: 2px solid var(--ink);
+    }
+    .quote-mark {
+      font-family: 'Gloria Hallelujah', cursive;
+      font-size: 5rem; opacity: 0.12;
+      line-height: 1; flex-shrink: 0; margin-top: -1rem;
+    }
+    blockquote {
+      font-family: 'Gloria Hallelujah', cursive;
+      font-size: 1.2rem; font-weight: 600;
+      line-height: 1.6; max-width: 680px;
+    }
+    .quote-source {
+      font-family: 'Raleway', sans-serif; font-size: 0.62rem;
+      font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin-top: 0.75rem;
+    }
+
+    /* ── OUTCOMES ───────────────────────────────────── */
+    .outcomes-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem; margin-top: 2rem;
+    }
+    .outcome-card {
+      border: 2px solid var(--ink); border-radius: 4px;
+      padding: 1.5rem; background: rgba(255,255,255,0.2);
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .outcome-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+    .outcome-title {
+      font-family: 'Gloria Hallelujah', cursive;
+      font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem;
+    }
+    .outcome-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── LEARNINGS ──────────────────────────────────── */
+    .learnings-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+    .learning-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding-bottom: 1rem;
+      border-bottom: 1px dashed rgba(26,26,20,0.2);
+    }
+    .learning-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .learning-num {
+      font-family: 'Raleway', sans-serif; font-size: 0.62rem;
+      font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted);
+      flex-shrink: 0; padding-top: 4px; min-width: 28px;
+    }
+    .learning-text { font-size: 0.95rem; color: var(--ink); line-height: 1.6; }
+    .learning-text strong { font-weight: 700; display: block; margin-bottom: 0.2rem; }
+
+    /* ── NUMBERED LIST ──────────────────────────────── */
+    .numbered-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.75rem; }
+    .numbered-list li {
+      display: flex; gap: 0.6rem;
+      font-size: 0.9rem; color: var(--muted); line-height: 1.5;
+    }
+    .numbered-list li span {
+      font-family: 'Raleway', sans-serif; font-size: 0.65rem;
+      font-weight: 700; color: var(--muted);
+      flex-shrink: 0; padding-top: 3px;
+    }
+
+    /* ── FEATURE PRIORITY MATRIX ────────────────────── */
+    .priority-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-top: 1.5rem;
+    }
+    .priority-card {
+      border: 2px solid var(--ink); border-radius: 4px;
+      padding: 1.25rem; background: rgba(255,255,255,0.15);
+    }
+    .priority-card.highlight { background: rgba(26,26,20,0.06); }
+    .priority-header {
+      font-family: 'Raleway', sans-serif; font-size: 0.62rem;
+      font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem;
+    }
+    .priority-item {
+      font-size: 0.88rem; color: var(--ink);
+      padding: 0.3rem 0; border-bottom: 1px dashed rgba(26,26,20,0.15);
+      line-height: 1.4;
+    }
+    .priority-item:last-child { border-bottom: none; }
+
+    /* ── ITERATION COMPARE ──────────────────────────── */
+    .iteration-row {
+      display: flex; gap: 1.5rem; align-items: center;
+      margin-top: 1.5rem; flex-wrap: wrap;
+    }
+    .iteration-screen {
+      flex: 1; min-width: 140px;
+    }
+    .iteration-screen .screen-img { aspect-ratio: 9/19; }
+    .iteration-arrow {
+      font-size: 2rem; color: var(--ink);
+      opacity: 0.4; flex-shrink: 0;
+    }
+
+    /* ── NEXT PROJECT NAV ───────────────────────────── */
+    .project-nav { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--ink); }
+    .proj-nav-item {
+      padding: 2rem 3rem; text-decoration: none;
+      color: var(--ink); display: flex; flex-direction: column;
+      gap: 0.5rem; transition: background 0.2s;
+    }
+    .proj-nav-item:hover { background: var(--paper-dark); }
+    .proj-nav-item.next { border-left: 2px solid var(--ink); text-align: right; align-items: flex-end; }
+    .proj-nav-dir {
+      font-family: 'Raleway', sans-serif; font-size: 0.62rem;
+      font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .proj-nav-name { font-family: 'Gloria Hallelujah', cursive; font-size: 1.2rem; font-weight: 700; }
+    .proj-nav-sub { font-size: 0.88rem; color: var(--muted); }
+
+    /* ── FOOTER ─────────────────────────────────────── */
+    footer {
+      border-top: 2px solid var(--ink);
+      padding: 1.25rem 3rem;
+      display: flex; align-items: center;
+      justify-content: center; gap: 2.5rem;
+    }
+    .footer-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-family: 'Gloria Hallelujah', cursive;
+      font-size: 0.9rem; color: var(--muted); text-decoration: none;
+    }
+    .footer-item:hover { color: var(--ink); }
+
+    /* ── BUTTONS ────────────────────────────────────── */
+    .btn-primary {
+      background: var(--ink); color: var(--paper);
+      padding: 0.65rem 1.5rem;
+      font-family: 'Raleway', sans-serif; font-size: 0.72rem;
+      font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+      border: 2px solid var(--ink); cursor: pointer;
+      text-decoration: none; border-radius: 2px;
+      transform: rotate(-0.4deg); transition: transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { transform: rotate(0.4deg) scale(1.03); }
+    .btn-secondary {
+      background: transparent; color: var(--ink);
+      padding: 0.65rem 1.5rem;
+      font-family: 'Raleway', sans-serif; font-size: 0.72rem;
+      font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+      border: 2px solid var(--ink); cursor: pointer;
+      text-decoration: none; border-radius: 2px;
+      transform: rotate(0.3deg); transition: transform 0.2s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { transform: rotate(-0.3deg) scale(1.03); }
+
+    /* ── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav, .breadcrumb, .section-inner, .pull-quote, .proj-nav-item, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .project-hero { grid-template-columns: 1fr; }
+      .hero-right { min-height: 260px; border-top: 2px solid var(--ink); }
+      .overview-strip { grid-template-columns: 1fr 1fr; }
+      .two-col, .two-col-wide { grid-template-columns: 1fr; gap: 1.5rem; }
+      .three-col { grid-template-columns: 1fr 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .screens-gallery { grid-template-columns: 1fr 1fr; }
+      .outcomes-grid { grid-template-columns: 1fr; }
+      .project-nav { grid-template-columns: 1fr; }
+      .proj-nav-item.next { border-left: none; border-top: 2px solid var(--ink); text-align: left; align-items: flex-start; }
+    }
+    @media (max-width: 600px) {
+      .overview-strip, .three-col, .process-steps, .screens-gallery, .priority-grid { grid-template-columns: 1fr; }
+      .step:not(:last-child)::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div>
+      <a href="portfolio.html" class="logo-name">Jess<br>Frawley</a>
+      <div class="logo-title">UI/UX Designer</div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="portfolio.html" class="active">Work</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a href="portfolio.html">Work</a>
+    <span style="opacity:0.4">→</span>
+    <span>Urgent360</span>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════════════ -->
+  <div class="project-hero">
+    <div class="hero-left">
+      <div>
+        <div class="project-tags">
+          <span class="tag">Mobile UI</span>
+          <span class="tag">UX Research</span>
+          <span class="tag">Prototype</span>
+          <span class="tag">iOS / Android</span>
+        </div>
+        <h1 class="project-title">Urgent360</h1>
+        <p class="project-subtitle">An emergency care app that helps people find the nearest ER with the shortest wait time — so they can get the right care faster when it matters most.</p>
+      </div>
+      <div class="project-meta">
+        <div>
+          <div class="meta-label">Role</div>
+          <div class="meta-value">UX Designer</div>
+        </div>
+        <div>
+          <div class="meta-label">Timeline</div>
+          <div class="meta-value">2 weeks</div>
+        </div>
+        <div>
+          <div class="meta-label">Platform</div>
+          <div class="meta-value">iOS / Android</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ✏️ REPLACE: swap the SVG for a screenshot of your app -->
+     <div class="hero-right">
+      <img 
+        src="Urgent360.png" 
+        alt="Urgent 360 app mockup"
+        style="
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          "
+      />
+      </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       STATS
+  ══════════════════════════════════════════════════ -->
+  <div class="overview-strip">
+    <div class="stat-box">
+      <div class="stat-number">5</div>
+      <div class="stat-desc">User interviews conducted</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">17</div>
+      <div class="stat-desc">Online survey responses collected</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">4</div>
+      <div class="stat-desc">Usability tests completed</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       01 — OVERVIEW
+  ══════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-inner">
+      <div class="section-label">01 — Overview</div>
+      <div class="two-col">
+        <div>
+          <h2 class="section-heading">About Urgent360</h2>
+          <div class="section-body">
+            <p>Urgent360 is a user-focused mobile app designed to support individuals during medical emergencies. It offers real-time information on nearby emergency rooms — including wait times and reputations — to help users make informed decisions quickly.</p>
+            <p>The app aims to reduce stress, improve access to care, and ensure timely, quality medical assistance, fostering a sense of confidence and preparedness in critical moments.</p>
+          </div>
+
+          <div style="margin-top: 1.75rem;">
+            <div style="font-family: 'Raleway', sans-serif; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem;">My responsibilities</div>
+            <ul class="numbered-list">
+              <li><span>→</span> Managing sprint planning and conducting weekly reviews</li>
+              <li><span>→</span> Leading UX analysis including user flows and persona development</li>
+              <li><span>→</span> Designing the app interface and branding elements</li>
+              <li><span>→</span> Creating low-fidelity and high-fidelity prototypes</li>
+            </ul>
+          </div>
+
+        
+        </div>
+        <!-- ✏️ REPLACE with your actual overview image -->
+        <div class="sketch-box tall">
+        <img src="urgent360_1.png" alt="Urgent360 overview" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       02 — THE PROBLEM
+  ══════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-inner">
+      <div class="section-label">02 — The Problem</div>
+      <div class="two-col">
+        <div>
+          <h2 class="section-heading">What needed solving?</h2>
+          <div class="section-body">
+            <p>Parents facing medical emergencies often feel overwhelmed and unprepared when seeking emergency care. Typically, they rely on searching for the closest open emergency room, but often end up waiting hours before seeing a doctor.</p>
+            <p>Research revealed that users need a comprehensive view that combines ER wait times, locations, and reputations to make well-informed decisions — but no integrated platform existed.</p>
+          </div>
+
+          <div style="margin-top: 1.5rem; border: 2px solid var(--ink); border-radius: 4px; padding: 1.25rem 1.5rem; background: rgba(255,255,255,0.2); transform: rotate(-0.3deg);">
+            <div style="font-family: 'Raleway', sans-serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem;">How Might We</div>
+            <p style="font-family: 'Gloria Hallelujah', cursive; font-size: 1rem; line-height: 1.6; color: var(--ink);">"How might we design a solution that simplifies parents' access to information about emergency room locations, wait times, and reputation — reducing stress during medical emergencies?"</p>
+          </div>
+        </div>
+        <!-- ✏️ REPLACE with your problem image (e.g. the child on playground photo) -->
+        <div class="sketch-box tall">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#1a1a14" stroke-linecap="round">
+            <path d="M24 8 L26 18 L36 18 L28 24 L32 34 L24 28 L16 34 L20 24 L12 18 L22 18Z" stroke-width="2"/>
+          </svg>
+          <span class="box-label">Insert problem image here</span>
+        </div>
+      </div>
+
+      <div class="three-col">
+        <div class="insight-card">
+          <div class="insight-num">Pain Point 01</div>
+          <div class="insight-text">People drive themselves to the ER due to the high cost of an ambulance, even during serious emergencies.</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-num">Pain Point 02</div>
+          <div class="insight-text">ER wait time, distance, and the ability to store medical records were the most important factors users needed help with.</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-num">Pain Point 03</div>
+          <div class="insight-text">Users said they would likely use a reputable mobile application in a crisis — but none existed that felt trustworthy and fast.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PULL QUOTE -->
+  <div class="pull-quote">
+    <span class="quote-mark">"</span>
+    <div>
+      <blockquote>"I never know which ER to go to — I just pick the closest one and hope the wait isn't too bad."</blockquote>
+      <p class="quote-source">— User interview participant</p>
+    </div>
+    <span class="quote-mark">"</span>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       03 — COMPETITIVE ANALYSIS
+  ══════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-inner">
+      <div class="section-label">03 — Competitive Analysis</div>
+      <h2 class="section-heading">Who's already out there?</h2>
+      <p class="section-body">We identified three direct competitors and three indirect competitors, with a focus on wait time data and emergency usability.</p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem;">
+        <div class="insight-card">
+          <div class="insight-num">Direct Competitors</div>
+          <div class="insight-text">
+            <strong style="display:block; margin-bottom:0.4rem;">The Patient Wait · Doctr ER · findERnow</strong>
+            These apps focus on ER wait times but have limited real-time data, complex interfaces, and lack user-centric features for people in genuine emergencies.
+          </div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-num">Indirect Competitors</div>
+          <div class="insight-text">
+            <strong style="display:block; margin-bottom:0.4rem;">Great Clips · QLess · QWaits</strong>
+            Queue management apps that handle wait times well but aren't designed for medical emergencies or urgent care decision-making.
+          </div>
+        </div>
+      </div>
+
+      <div class="three-col">
+        <div class="insight-card">
+          <div class="insight-num">Common Pain Point 01</div>
+          <div class="insight-text">Limited real-time data — most apps show static or outdated wait time information.</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-num">Common Pain Point 02</div>
+          <div class="insight-text">Complex user interfaces — existing solutions are hard to navigate under stress.</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-num">Common Pain Point 03</div>
+          <div class="insight-text">Lack of user-centric features — no integrated view of location, wait time, and reputation together.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       04 — RESEARCH
+  ══════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-inner">
+      <div class="section-label">04 — Research &amp; Discovery</div>
+      <div class="two-col">
+        <div>
+          <h2 class="section-heading">Understanding the users</h2>
+          <div class="section-body">
+            <p>To understand how users make decisions in medical emergencies, we explored their current behaviors and pain points. These insights informed the key questions below.</p>
+          </div>
+          <ul class="numbered-list" style="margin-top: 1rem;">
+            <li><span>01</span> What challenges have you faced when trying to locate medical assistance in an emergency?</li>
+            <li><span>02</span> Would you utilize a mobile application in an emergency situation?</li>
+            <li><span>03</span> What features would be most helpful when facing a crisis?</li>
+          </ul>
+          <div class="section-body" style="margin-top: 1rem;">
+            <p>Our user research plan included 15 open-ended questions in remote interviews with 5 users, and an online survey with 17 responses. We also reached out to 6 hospitals to inquire about their ER wait times.</p>
+          </div>
+        </div>
+        <!-- ✏️ REPLACE with your affinity map or ER wait time chart -->
+        <div class="sketch-box tall research-image">
+          <img src="ERWaitTimeChart.png" alt="ER wait time chart or affinity map" />
+        </div>
+      </div>
+
+      <div class="three-col">
+        <div class="insight-card">
+          <div class="insight-num">Research Finding 01</div>
+          <div class="insight-text">Many interviewees drove themselves to the ER in recent emergencies due to the high cost of an ambulance.</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-num">Research Finding 02</div>
+          <div class="insight-text">Users said they would use a reputable mobile app in a crisis — trust and reliability were the biggest deciding factors.</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-num">Research Finding 03</div>
+          <div class="insight-text">ER wait time, distance, and storing medical records were identified as the three most critical features needed.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       04 — USER PERSONA
+  ══════════════════════════════════════════════════ -->
+<section>
+  <div class="section-inner">
+    <div class="section-label">05 — User Persona</div>
+
+    <div class="persona-centered">
+      <h2 class="section-heading">Meet Emily</h2>
+
+      <p class="section-body persona-desc">
+      Based on the research insights, I created a primary persona that portrays our target users, showcasing their goals and pain points.</p>
+      <div class="persona-image">
+        <img src="Persona.png" alt="Emily persona" />
+      </div>
+
+      
+    </div>
+  </div>
+</section>
+
+  <!-- ══════════════════════════════════════════════════
+       05 — DEFINE & IDEATE
+  ══════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-inner">
+      <div class="section-label">06 — Define &amp; Ideate</div>
+      <div class="two-col-wide">
+        <div>
+          <h2 class="section-heading">Brainstorming &amp; prioritisation</h2>
+          <div class="section-body">
+            <p>Together, we created a list of features based on feedback we received from the data we collected. We narrowed the selection down through feature prioritisation and decided to design three core features:</p>
+          </div>
+          <ul class="numbered-list" style="margin-top: 1rem;">
+            <li><span>01</span> Emergency room location</li>
+            <li><span>02</span> Emergency room wait time</li>
+            <li><span>03</span> Emergency room online check-in</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="priority-grid">
+            <div class="priority-card">
+              <div class="priority-header">Low Impact · High Complexity</div>
+            </div>
+            <div class="priority-card highlight">
+              <div class="priority-header">High Impact · High Complexity</div>
+              <div class="priority-item">"I wish I can see real time wait times for ER so I can decide which hospital to go to"</div>
+            </div>
+            <div class="priority-card highlight">
+              <div class="priority-header">High Impact · Low Complexity</div>
+              <div class="priority-item">"I like knowing where the closest Emergency rooms are"</div>
+              <div class="priority-item">"I wish I could store my family's medical documentation and insurance all in one spot"</div>
+              <div class="priority-item">"I wish Emergency rooms had online check-in"</div>
+            </div>
+            <div class="priority-card">
+              <div class="priority-header">Low Impact · Low Complexity</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       06 — DESIGN PROCESS
+  ══════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-inner">
+      <div class="section-label">07 — Design Process</div>
+      <h2 class="section-heading">How we got there</h2>
+      <p class="section-body">We moved from research through to a tested high-fidelity prototype, iterating based on real usability feedback at each stage.</p>
+
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-num">Step 01</div>
+          <div class="step-name">Empathize</div>
+          <div class="step-detail">Interviews, surveys, ER research</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Step 02</div>
+          <div class="step-name">Define</div>
+          <div class="step-detail">Persona, empathy map, HMW statements</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Step 03</div>
+          <div class="step-name">Ideate</div>
+          <div class="step-detail">Brainstorming, feature prioritisation, storyboard</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Step 04</div>
+          <div class="step-name">Prototype &amp; Test</div>
+          <div class="step-detail">Lo-fi → hi-fi, 4 usability tests, iteration</div>
+        </div>
+      </div>
+
+      <!-- Wireframes gallery -->
+      <div class="screens-gallery" style="margin-top: 2.5rem;">
+        <div class="screen-card">
+          <div class="sketch-box process-image" style="min-height: 180px;">
+            <img src="Urgent360_4.jpg" alt="process screens" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       07 — ITERATION & TESTING
+  ══════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-inner">
+      <div class="section-label">08 — Iteration &amp; Testing</div>
+      <div class="two-col">
+        <div>
+          <h2 class="section-heading">What we changed &amp; why</h2>
+          <div class="section-body">
+            <p>We did four usability tests. The issues that we identified include the following:</p>
+          </div>
+          <ul class="numbered-list" style="margin-top: 1rem;">
+            <li><span>01</span> The Non-Emergency text was small and difficult for users to utilize. We increased the size of the button for improved accessibility.</li>
+            <li><span>02</span> The voice activation button was confusing for users. We decided to remove the button.</li>
+            <li><span>03</span> Users provided feedback on adding a 911 button in case a user could not drive themselves to an emergency room. We included this feature.</li>
+          </ul>
+        </div>
+        <!-- ✏️ REPLACE with your before/after testing screenshots -->
+        <div class="sketch-box tall testing-image">
+          <img src="User_testing.png" alt="User Testing" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       08 — FINAL DESIGN
+  ══════════════════════════════════════════════════ -->
+<section>
+  <div class="section-inner">
+    <div class="section-label">06 — Final Design</div>
+
+    <h2 class="section-heading">Final Solution</h2>
+
+    <p class="final-desc">
+      Urgent360 provides a fast, intuitive way for users to locate nearby emergency rooms, compare wait times, and make informed decisions during high-stress moments.
+    </p>
+
+    <div class="final-gallery">
+      <img src="Urgent_360_flow_1.png" alt="Urgent360 home screen" />
+      <img src="Urgent_360_flow_2.png" alt="Urgent360 map view" />
+      <img src="Urgent_360_flow_3.png" alt="Urgent360 ER details" />
+    </div>
+  </div>
+</section>
+
+  <!-- ══════════════════════════════════════════════════
+       09 — OUTCOMES
+  ══════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-inner">
+      <div class="section-label">10 — Outcomes &amp; Impact</div>
+      <h2 class="section-heading">Did it work?</h2>
+      <p class="section-body">Urgent360 is designed to make a meaningful impact on the lives of users like Emily — providing a tool that empowers people during medical emergencies, reduces stress, and ensures they can access the care they need promptly.</p>
+
+      <div class="outcomes-grid">
+        <div class="outcome-card">
+          <span class="outcome-icon">📍</span>
+          <div>
+            <div class="outcome-title">ER location in seconds</div>
+            <div class="outcome-desc">Users can find the nearest open emergency room with current wait time data — without Googling in a panic.</div>
+          </div>
+        </div>
+        <div class="outcome-card">
+          <span class="outcome-icon">⏱️</span>
+          <div>
+            <div class="outcome-title">Smarter ER decisions</div>
+            <div class="outcome-desc">By surfacing wait time data across multiple ERs, users can choose the option that saves them the most time.</div>
+          </div>
+        </div>
+        <div class="outcome-card">
+          <span class="outcome-icon">📋</span>
+          <div>
+            <div class="outcome-title">Medical records on-hand</div>
+            <div class="outcome-desc">The account feature lets families store insurance and medical documents so they're accessible in any emergency.</div>
+          </div>
+        </div>
+        <div class="outcome-card">
+          <span class="outcome-icon">✅</span>
+          <div>
+            <div class="outcome-title">Online check-in</div>
+            <div class="outcome-desc">Users can check in to an ER remotely, reducing time spent in waiting rooms and streamlining the intake process.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       10 — FUTURE FEATURES
+  ══════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-inner">
+      <div class="section-label">11 — Future Opportunities</div>
+      <h2 class="section-heading">What comes next</h2>
+      <p class="section-body">As Urgent360 evolves, some new features and enhancements that could be considered for future user research include:</p>
+
+      <div class="three-col">
+        <div class="insight-card">
+          <div class="insight-num">Future Feature 01</div>
+          <div class="insight-text"><strong style="display:block; margin-bottom: 0.3rem;">Telemedicine Integration</strong>Allow users to consult with healthcare professionals via video or chat for non-emergency medical issues.</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-num">Future Feature 02</div>
+          <div class="insight-text"><strong style="display:block; margin-bottom: 0.3rem;">Multilingual Support</strong>Expand language options to ensure critical information is accessible to all, regardless of language proficiency.</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-num">Future Feature 03</div>
+          <div class="insight-text"><strong style="display:block; margin-bottom: 0.3rem;">Wearable Device Integration</strong>Sync with smartwatches to track vital signs and provide real-time health data to healthcare providers.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- NEXT PROJECT NAV -->
+  <div class="project-nav">
+    <a href="#" class="proj-nav-item">
+      <span class="proj-nav-dir">← Previous project</span>
+      <span class="proj-nav-name">Project Name</span>
+      <span class="proj-nav-sub">Type of project</span>
+    </a>
+    <a href="#" class="proj-nav-item next">
+      <span class="proj-nav-dir">Next project →</span>
+      <span class="proj-nav-name">Project Name</span>
+      <span class="proj-nav-sub">Type of project</span>
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="mailto:jkfrawleyy@gmail.com" class="footer-item">
+      <span>✉</span> jkfrawleyy@gmail.com
+    </a>
+    <a href="#" class="footer-item">
+      <span>🌐</span> @jessfrawley
+    </a>
+  </footer>
+
+</body>
+</html>

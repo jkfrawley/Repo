@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Name — Jess Frawley</title>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Gloria+Hallelujah&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* ════════════════════════════════════════════════════
+       TOKENS
+    ════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:        #1a1a14;
+      --paper:      #f2ede0;
+      --paper-dark: #e8e2d0;
+      --muted:      #5a5448;
+      --grid:       rgba(100, 90, 60, 0.15);
+      --accent:     #3a3a2a;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Gloria Hallelujah', cursive;
+      font-size: 18px;
+      line-height: 1.6;
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* ════════════════════════════════════════════════════
+       NAV
+    ════════════════════════════════════════════════════ */
+    nav {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 2rem 3rem 1rem;
+      border-bottom: 2px solid var(--ink);
+    }
+    .logo-name {
+      font-family: 'Special Elite', monospace;
+      font-size: 1.1rem;
+      line-height: 1.2;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .logo-title {
+      font-family: 'Special Elite', monospace;
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+      padding-top: 0.4rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 0.45; }
+    .nav-links .active { border-bottom: 2px solid var(--ink); padding-bottom: 2px; }
+    .hamburger { font-size: 1.6rem; cursor: pointer; }
+
+    /* ════════════════════════════════════════════════════
+       BREADCRUMB
+    ════════════════════════════════════════════════════ */
+    .breadcrumb {
+      padding: 1rem 3rem;
+      border-bottom: 1.5px solid var(--ink);
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+    .breadcrumb a { color: var(--muted); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--ink); }
+    .breadcrumb-sep { opacity: 0.4; }
+
+    /* ════════════════════════════════════════════════════
+       PROJECT HERO
+    ════════════════════════════════════════════════════ */
+    .project-hero {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      border-bottom: 2px solid var(--ink);
+      min-height: 420px;
+    }
+    .hero-left {
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 2px solid var(--ink);
+    }
+    .project-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .tag {
+      font-family: 'Caveat', cursive;
+      font-size: 0.85rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 20px;
+      padding: 0.1rem 0.75rem;
+    }
+    .project-title {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+    .project-subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 420px;
+      line-height: 1.65;
+      margin-bottom: 2rem;
+    }
+    .project-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      border-top: 1.5px solid var(--ink);
+      padding-top: 1.5rem;
+    }
+    .meta-item {}
+    .meta-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+    .meta-value {
+      font-family: 'Caveat', cursive;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    /* Hero image mockup area */
+    .hero-right {
+      background: var(--paper-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      min-height: 420px;
+    }
+    .hero-right .placeholder-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+    .hero-right .placeholder-label p {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.5;
+      margin-top: 0.5rem;
+    }
+    /* Replace the SVG below with your own hero image/mockup */
+    .hero-mockup {
+      width: 75%;
+      max-width: 480px;
+    }
+
+    /* ════════════════════════════════════════════════════
+       OVERVIEW STRIP  (3 stat boxes)
+    ════════════════════════════════════════════════════ */
+    .overview-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 2px solid var(--ink);
+    }
+    .stat-box {
+      padding: 2rem 2.5rem;
+      border-right: 2px solid var(--ink);
+    }
+    .stat-box:last-child { border-right: none; }
+    .stat-number {
+      font-family: 'Caveat', cursive;
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .stat-desc {
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    /* ════════════════════════════════════════════════════
+       SECTION LAYOUT HELPERS
+    ════════════════════════════════════════════════════ */
+    section {
+      border-bottom: 2px solid var(--ink);
+    }
+    .section-inner {
+      padding: 3rem;
+    }
+    .section-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1.5px;
+      background: var(--ink);
+      opacity: 0.2;
+    }
+    .section-heading {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .section-body {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 680px;
+      line-height: 1.75;
+    }
+    .section-body p + p { margin-top: 1rem; }
+
+    /* Two-column text + visual */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    /* ════════════════════════════════════════════════════
+       SKETCH / IMAGE PLACEHOLDER BOX
+    ════════════════════════════════════════════════════ */
+    .sketch-box {
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      background: var(--paper-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.5rem;
+      padding: 2rem;
+      min-height: 220px;
+      position: relative;
+    }
+    .sketch-box.tall { min-height: 320px; }
+    .sketch-box.short { min-height: 140px; }
+    .sketch-box svg { opacity: 0.35; }
+    .sketch-box .box-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.6;
+    }
+    /* Corner marks like a photo border */
+    .sketch-box::before,
+    .sketch-box::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+    }
+    .sketch-box::before {
+      top: -2px; left: -2px;
+      border-top: 3px solid var(--ink);
+      border-left: 3px solid var(--ink);
+    }
+    .sketch-box::after {
+      bottom: -2px; right: -2px;
+      border-bottom: 3px solid var(--ink);
+      border-right: 3px solid var(--ink);
+    }
+
+    /* ════════════════════════════════════════════════════
+       PROBLEM / GOAL CARDS
+    ════════════════════════════════════════════════════ */
+    .insight-card {
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      padding: 1.25rem 1.5rem;
+      background: rgba(255,255,255,0.2);
+    }
+    .insight-card:nth-child(odd)  { transform: rotate(-0.3deg); }
+    .insight-card:nth-child(even) { transform: rotate(0.3deg); }
+    .insight-card:hover { transform: rotate(0deg) scale(1.02); }
+    .insight-num {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .insight-text {
+      font-size: 1.05rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    /* ════════════════════════════════════════════════════
+       PROCESS STEPS  (horizontal timeline)
+    ════════════════════════════════════════════════════ */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      margin-top: 2rem;
+      overflow: hidden;
+    }
+    .step {
+      padding: 1.5rem;
+      border-right: 1.5px solid var(--ink);
+      position: relative;
+    }
+    .step:last-child { border-right: none; }
+    .step-num {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .step-name {
+      font-family: 'Caveat', cursive;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .step-detail {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    /* Arrow connector */
+    .step:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      right: -0.65rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      color: var(--ink);
+      z-index: 1;
+      background: var(--paper);
+      padding: 0 2px;
+    }
+
+    /* ════════════════════════════════════════════════════
+       WIREFRAME / SCREENS GALLERY
+    ════════════════════════════════════════════════════ */
+    .screens-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .screen-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .screen-img {
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      background: var(--paper-dark);
+      aspect-ratio: 9/16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .screen-img.desktop { aspect-ratio: 16/10; }
+    .screen-caption {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ════════════════════════════════════════════════════
+       QUOTE PULL
+    ════════════════════════════════════════════════════ */
+    .pull-quote {
+      padding: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      background: var(--paper-dark);
+    }
+    .quote-mark {
+      font-family: 'Special Elite', monospace;
+      font-size: 5rem;
+      opacity: 0.15;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: -1rem;
+    }
+    blockquote {
+      font-family: 'Caveat', cursive;
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.5;
+      max-width: 680px;
+    }
+    .quote-source {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.75rem;
+    }
+
+    /* ════════════════════════════════════════════════════
+       RESULTS / OUTCOMES
+    ════════════════════════════════════════════════════ */
+    .outcomes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .outcome-card {
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      padding: 1.5rem;
+      background: rgba(255,255,255,0.2);
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .outcome-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .outcome-title {
+      font-family: 'Caveat', cursive;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .outcome-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ════════════════════════════════════════════════════
+       LEARNINGS
+    ════════════════════════════════════════════════════ */
+    .learnings-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .learning-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding-bottom: 1rem;
+      border-bottom: 1px dashed rgba(26,26,20,0.2);
+    }
+    .learning-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .learning-num {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      flex-shrink: 0;
+      padding-top: 4px;
+      min-width: 28px;
+    }
+    .learning-text {
+      font-size: 1.05rem;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .learning-text strong {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    /* ════════════════════════════════════════════════════
+       NEXT PROJECT NAV
+    ════════════════════════════════════════════════════ */
+    .project-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .proj-nav-item {
+      padding: 2rem 3rem;
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: background 0.2s;
+    }
+    .proj-nav-item:hover { background: var(--paper-dark); }
+    .proj-nav-item.next { border-left: 2px solid var(--ink); text-align: right; align-items: flex-end; }
+    .proj-nav-dir {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .proj-nav-name {
+      font-family: 'Caveat', cursive;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+    .proj-nav-sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* ════════════════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════════════════ */
+    footer {
+      border-top: 2px solid var(--ink);
+      padding: 1.25rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .footer-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Caveat', cursive;
+      font-size: 1rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .footer-item:hover { color: var(--ink); }
+
+    /* ════════════════════════════════════════════════════
+       BUTTONS
+    ════════════════════════════════════════════════════ */
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.65rem 1.5rem;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 2px solid var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      border-radius: 2px;
+      transform: rotate(-0.4deg);
+      transition: transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { transform: rotate(0.4deg) scale(1.03); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      padding: 0.65rem 1.5rem;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 2px solid var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      border-radius: 2px;
+      transform: rotate(0.3deg);
+      transition: transform 0.2s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { transform: rotate(-0.3deg) scale(1.03); }
+
+    /* ════════════════════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      nav, .breadcrumb, .section-inner, .pull-quote, .proj-nav-item, footer {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+      .project-hero   { grid-template-columns: 1fr; }
+      .hero-right     { min-height: 260px; border-top: 2px solid var(--ink); }
+      .overview-strip { grid-template-columns: 1fr 1fr; }
+      .two-col        { grid-template-columns: 1fr; gap: 1.5rem; }
+      .three-col      { grid-template-columns: 1fr 1fr; }
+      .process-steps  { grid-template-columns: 1fr 1fr; }
+      .screens-gallery { grid-template-columns: 1fr 1fr; }
+      .outcomes-grid  { grid-template-columns: 1fr; }
+      .project-nav    { grid-template-columns: 1fr; }
+      .proj-nav-item.next { border-left: none; border-top: 2px solid var(--ink); text-align: left; align-items: flex-start; }
+      .nav-links      { gap: 1rem; }
+    }
+    @media (max-width: 600px) {
+      .overview-strip { grid-template-columns: 1fr; }
+      .three-col      { grid-template-columns: 1fr; }
+      .process-steps  { grid-template-columns: 1fr; }
+      .screens-gallery { grid-template-columns: 1fr; }
+      .step:not(:last-child)::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ─────────────────────────────────────────── -->
+  <nav>
+    <div>
+      <a href="portfolio.html" class="logo-name">Jess<br>Frawley</a>
+      <div class="logo-title">UI/UX Designer</div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="portfolio.html" class="active">Work</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── BREADCRUMB ───────────────────────────────────── -->
+  <div class="breadcrumb">
+    <a href="portfolio.html">Work</a>
+    <span class="breadcrumb-sep">→</span>
+    <span>Project Name</span><!-- ✏️ EDIT: project name -->
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════════════ -->
+  <div class="project-hero">
+    <div class="hero-left">
+      <div>
+        <!-- ✏️ EDIT: change or add tags -->
+        <div class="project-tags">
+          <span class="tag">Mobile UI</span>
+          <span class="tag">UX Research</span>
+          <span class="tag">Prototype</span>
+        </div>
+
+        <!-- ✏️ EDIT: project title & subtitle -->
+        <h1 class="project-title">Project Name</h1>
+        <p class="project-subtitle">A one or two sentence summary of what this project is and what problem it solves. Keep it punchy.</p>
+      </div>
+
+      <!-- ✏️ EDIT: update role, timeline, platform -->
+      <div class="project-meta">
+        <div class="meta-item">
+          <div class="meta-label">Role</div>
+          <div class="meta-value">Lead Designer</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Timeline</div>
+          <div class="meta-value">8 weeks</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Platform</div>
+          <div class="meta-value">iOS / Android</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ✏️ REPLACE: swap the SVG below for your hero image/mockup -->
+    <div class="hero-right">
+      <svg class="hero-mockup" viewBox="0 0 480 340" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#1a1a14" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Phone frame left -->
+        <rect x="60" y="20" width="140" height="260" rx="18" stroke-width="2.5" fill="rgba(242,237,224,0.7)"/>
+        <rect x="70" y="38" width="120" height="200" rx="4" stroke-width="1.5" fill="rgba(232,226,208,0.5)"/>
+        <rect x="88" y="22" width="44" height="8" rx="4" stroke-width="1.5" fill="rgba(26,26,20,0.08)"/>
+        <!-- Screen content lines -->
+        <rect x="78" y="50" width="104" height="12" rx="3" stroke-width="1.2" fill="rgba(26,26,20,0.1)"/>
+        <rect x="78" y="70" width="72" height="8" rx="2" stroke-width="1.2" fill="rgba(26,26,20,0.07)"/>
+        <rect x="78" y="86" width="104" height="55" rx="4" stroke-width="1.5" fill="rgba(26,26,20,0.06)"/>
+        <path d="M90 113 L110 95 L125 108 L140 100 L162 113" stroke-width="1.5" fill="none"/>
+        <rect x="78" y="150" width="46" height="38" rx="3" stroke-width="1.2" fill="rgba(26,26,20,0.06)"/>
+        <rect x="132" y="150" width="50" height="38" rx="3" stroke-width="1.2" fill="rgba(26,26,20,0.06)"/>
+        <rect x="78" y="196" width="104" height="8" rx="2" stroke-width="1.2" fill="rgba(26,26,20,0.07)"/>
+        <rect x="78" y="212" width="80" height="8" rx="2" stroke-width="1.2" fill="rgba(26,26,20,0.07)"/>
+        <!-- Nav dots -->
+        <circle cx="114" cy="286" r="4" stroke-width="1.5" fill="rgba(26,26,20,0.15)"/>
+        <!-- Phone frame right (slightly offset/rotated) -->
+        <g transform="translate(30, 10) rotate(5, 340, 170)">
+          <rect x="260" y="30" width="140" height="260" rx="18" stroke-width="2.5" fill="rgba(242,237,224,0.85)"/>
+          <rect x="270" y="48" width="120" height="200" rx="4" stroke-width="1.5" fill="rgba(232,226,208,0.6)"/>
+          <rect x="288" y="32" width="44" height="8" rx="4" stroke-width="1.5" fill="rgba(26,26,20,0.08)"/>
+          <rect x="278" y="60" width="104" height="12" rx="3" stroke-width="1.2" fill="rgba(26,26,20,0.1)"/>
+          <rect x="278" y="80" width="60" height="8" rx="2" stroke-width="1.2" fill="rgba(26,26,20,0.07)"/>
+          <circle cx="290" cy="115" r="22" stroke-width="1.5" fill="rgba(26,26,20,0.06)"/>
+          <rect x="278" y="148" width="104" height="8" rx="2" stroke-width="1.2" fill="rgba(26,26,20,0.07)"/>
+          <rect x="278" y="163" width="80" height="8" rx="2" stroke-width="1.2" fill="rgba(26,26,20,0.05)"/>
+          <rect x="278" y="180" width="104" height="40" rx="4" stroke-width="1.5" fill="rgba(26,26,20,0.06)"/>
+          <rect x="278" y="228" width="46" height="14" rx="7" stroke-width="1.5" fill="rgba(26,26,20,0.12)"/>
+        </g>
+      </svg>
+      <div class="placeholder-label" style="display:none;">
+        <p>Replace with your mockup</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       OVERVIEW STATS
+  ══════════════════════════════════════════════════ -->
+  <div class="overview-strip">
+    <!-- ✏️ EDIT: your key metrics -->
+    <div class="stat-box">
+      <div class="stat-number">+42%</div>
+      <div class="stat-desc">Increase in task completion rate</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">12</div>
+      <div class="stat-desc">User interviews conducted</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">3×</div>
+      <div class="stat-desc">Faster onboarding flow</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       01 — THE PROBLEM
+  ══════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-inner">
+      <div class="section-label">01 — The Problem</div>
+      <div class="two-col">
+        <div>
+          <h2 class="section-heading">What needed solving?</h2>
+          <!-- ✏️ EDIT: describe the problem -->
+          <div class="section-body">
+            <p>Describe the core problem you were hired to solve or chose to tackle. What was broken, confusing, or missing? Who was affected?</p>
+            <p>Add context about the business goals and user pain points. Why did this matter?</p>
+          </div>
+          <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+            <!-- ✏️ EDIT: link to brief, Figma, etc. -->
+            <a href="#" class="btn-primary">View Brief</a>
+            <a href="#" class="btn-secondary">Figma File</a>
+          </div>
+        </div>
+        <div>
+          <!-- ✏️ REPLACE: swap for your research photo, sketch, or diagram -->
+          <div class="sketch-box tall">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#1a1a14" stroke-linecap="round">
+              <rect x="6" y="8" width="36" height="32" rx="3" stroke-width="2"/>
+              <line x1="12" y1="18" x2="36" y2="18" stroke-width="1.5"/>
+              <line x1="12" y1="24" x2="28" y2="24" stroke-width="1.5"/>
+              <line x1="12" y1="30" x2="32" y2="30" stroke-width="1.5"/>
+            </svg>
+            <span class="box-label">Insert image / sketch here</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key problems as cards -->
+      <div class="three-col" style="margin-top: 2rem;">
+        <!-- ✏️ EDIT: your specific pain points -->
+        <div class="insight-card">
+          <div class="insight-num">Pain Point 01</div>
+          <div class="insight-text">Describe a specific user frustration or business challenge you discovered.</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-num">Pain Point 02</div>
+          <div class="insight-text">Another key problem area. Be specific — quote data or user research if you have it.</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-num">Pain Point 03</div>
+          <div class="insight-text">A third challenge. Technical constraints, edge cases, or stakeholder requirements all count.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       PULL QUOTE
+  ══════════════════════════════════════════════════ -->
+  <div class="pull-quote">
+    <span class="quote-mark">"</span>
+    <div>
+      <!-- ✏️ EDIT: a real user quote from your research -->
+      <blockquote>"I never know where to start — it feels like the app was designed for someone else entirely."</blockquote>
+      <p class="quote-source">— User interview participant, Session 4</p>
+    </div>
+    <span class="quote-mark">"</span>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       02 — RESEARCH & DISCOVERY
+  ══════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-inner">
+      <div class="section-label">02 — Research &amp; Discovery</div>
+      <div class="two-col">
+        <div>
+          <h2 class="section-heading">Understanding the users</h2>
+          <!-- ✏️ EDIT: your research approach -->
+          <div class="section-body">
+            <p>Describe your research methods — interviews, surveys, usability testing, analytics review. How many participants? What did you learn?</p>
+            <p>Highlight the most important insight that shaped your design direction.</p>
+          </div>
+        </div>
+        <!-- ✏️ REPLACE: affinity map, user journey, persona sketch, etc. -->
+        <div class="sketch-box tall">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#1a1a14" stroke-linecap="round">
+            <circle cx="24" cy="16" r="8" stroke-width="2"/>
+            <path d="M8 40 C8 30 40 30 40 40" stroke-width="2"/>
+          </svg>
+          <span class="box-label">Persona / affinity map / journey</span>
+        </div>
+      </div>
+
+      <!-- Research findings -->
+      <div class="three-col">
+        <div class="insight-card">
+          <div class="insight-num">Finding 01</div>
+          <div class="insight-text">Key insight from your research. What surprised you? What confirmed your assumptions?</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-num">Finding 02</div>
+          <div class="insight-text">Another pattern you noticed across multiple users or data sources.</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-num">Finding 03</div>
+          <div class="insight-text">A finding that directly informed a design decision later in the project.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       03 — PROCESS
+  ══════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-inner">
+      <div class="section-label">03 — Design Process</div>
+      <h2 class="section-heading">How I got there</h2>
+      <p class="section-body">Walk through your design process. What did you explore? What did you scrap? Show the messy middle, not just the polished end.</p>
+
+      <!-- Process timeline -->
+      <div class="process-steps">
+        <!-- ✏️ EDIT: your actual process steps -->
+        <div class="step">
+          <div class="step-num">Step 01</div>
+          <div class="step-name">Define</div>
+          <div class="step-detail">HMW statements, user stories, success metrics</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Step 02</div>
+          <div class="step-name">Ideate</div>
+          <div class="step-detail">Crazy 8s, sketches, competitive review</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Step 03</div>
+          <div class="step-name">Build</div>
+          <div class="step-detail">Wireframes, lo-fi → hi-fi, component library</div>
+        </div>
+        <div class="step">
+          <div class="step-num">Step 04</div>
+          <div class="step-name">Test</div>
+          <div class="step-detail">Usability testing, iteration, handoff</div>
+        </div>
+      </div>
+
+      <!-- Sketches / wireframes -->
+      <div class="screens-gallery" style="margin-top: 2.5rem;">
+        <!-- ✏️ REPLACE: your wireframe / sketch images -->
+        <div class="screen-card">
+          <div class="sketch-box" style="min-height:180px;">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#1a1a14" stroke-linecap="round">
+              <rect x="4" y="4" width="28" height="28" rx="2" stroke-width="1.8"/>
+              <line x1="4" y1="11" x2="32" y2="11" stroke-width="1.5"/>
+              <rect x="8" y="15" width="8" height="8" rx="1" stroke-width="1.2"/>
+              <line x1="19" y1="17" x2="28" y2="17" stroke-width="1.2"/>
+              <line x1="19" y1="21" x2="26" y2="21" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div class="screen-caption">Early sketch / lo-fi wireframe</div>
+        </div>
+        <div class="screen-card">
+          <div class="sketch-box" style="min-height:180px;">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#1a1a14" stroke-linecap="round">
+              <rect x="4" y="4" width="28" height="28" rx="2" stroke-width="1.8"/>
+              <rect x="8" y="9" width="20" height="6" rx="1" stroke-width="1.2" fill="rgba(26,26,20,0.1)"/>
+              <rect x="8" y="18" width="8" height="8" rx="1" stroke-width="1.2" fill="rgba(26,26,20,0.07)"/>
+              <rect x="19" y="18" width="9" height="8" rx="1" stroke-width="1.2" fill="rgba(26,26,20,0.07)"/>
+            </svg>
+          </div>
+          <div class="screen-caption">Mid-fidelity wireframe</div>
+        </div>
+        <div class="screen-card">
+          <div class="sketch-box" style="min-height:180px;">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#1a1a14" stroke-linecap="round">
+              <rect x="4" y="4" width="28" height="28" rx="2" stroke-width="1.8" fill="rgba(26,26,20,0.05)"/>
+              <rect x="4" y="4" width="28" height="8" rx="2" stroke-width="1.5" fill="rgba(26,26,20,0.12)"/>
+              <circle cx="18" cy="20" r="6" stroke-width="1.5" fill="rgba(26,26,20,0.08)"/>
+              <line x1="8" y1="29" x2="28" y2="29" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div class="screen-caption">Hi-fidelity design</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       04 — FINAL SCREENS
+  ══════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-inner">
+      <div class="section-label">04 — Final Design</div>
+      <h2 class="section-heading">The finished product</h2>
+      <p class="section-body">Showcase your final screens here. Annotate key design decisions — why did you make specific choices? What trade-offs did you navigate?</p>
+
+      <!-- ✏️ REPLACE: your final screen images (use screen-img.desktop for wider screens) -->
+      <div class="screens-gallery" style="margin-top: 2rem;">
+        <div class="screen-card">
+          <div class="sketch-box screen-img">
+            <span class="box-label">Final Screen 01</span>
+          </div>
+          <div class="screen-caption">Onboarding flow</div>
+        </div>
+        <div class="screen-card">
+          <div class="sketch-box screen-img">
+            <span class="box-label">Final Screen 02</span>
+          </div>
+          <div class="screen-caption">Main dashboard</div>
+        </div>
+        <div class="screen-card">
+          <div class="sketch-box screen-img">
+            <span class="box-label">Final Screen 03</span>
+          </div>
+          <div class="screen-caption">Settings &amp; profile</div>
+        </div>
+      </div>
+
+      <!-- Wide screen / desktop mockup -->
+      <div style="margin-top: 1.5rem;">
+        <div class="sketch-box screen-img desktop" style="min-height: 280px;">
+          <span class="box-label">Full-width mockup — desktop or tablet view</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       05 — OUTCOMES
+  ══════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-inner">
+      <div class="section-label">05 — Outcomes &amp; Impact</div>
+      <h2 class="section-heading">Did it work?</h2>
+      <p class="section-body">Share the results. Quantitative metrics are great, but qualitative feedback and behavioural changes count too.</p>
+
+      <div class="outcomes-grid">
+        <!-- ✏️ EDIT: your real outcomes -->
+        <div class="outcome-card">
+          <span class="outcome-icon">📈</span>
+          <div>
+            <div class="outcome-title">Metric or result title</div>
+            <div class="outcome-desc">A specific number, percentage, or observable change. E.g. "Task completion rose from 54% to 89% after the redesign."</div>
+          </div>
+        </div>
+        <div class="outcome-card">
+          <span class="outcome-icon">⏱️</span>
+          <div>
+            <div class="outcome-title">Another measurable outcome</div>
+            <div class="outcome-desc">Time saved, support tickets reduced, retention improved — be as specific as you can.</div>
+          </div>
+        </div>
+        <div class="outcome-card">
+          <span class="outcome-icon">💬</span>
+          <div>
+            <div class="outcome-title">User feedback</div>
+            <div class="outcome-desc">Qualitative wins — NPS scores, user quotes, stakeholder approval, awards, press coverage.</div>
+          </div>
+        </div>
+        <div class="outcome-card">
+          <span class="outcome-icon">🚀</span>
+          <div>
+            <div class="outcome-title">What shipped</div>
+            <div class="outcome-desc">Describe what actually launched. Was it the full scope, an MVP, or a phased rollout?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       06 — LEARNINGS
+  ══════════════════════════════════════════════════ -->
+  <section>
+    <div class="section-inner">
+      <div class="section-label">06 — Reflections &amp; Learnings</div>
+      <div class="two-col">
+        <div>
+          <h2 class="section-heading">What I'd do differently</h2>
+          <ul class="learnings-list">
+            <!-- ✏️ EDIT: honest reflections -->
+            <li class="learning-item">
+              <span class="learning-num">01</span>
+              <div class="learning-text">
+                <strong>Learning title here</strong>
+                What you'd do differently, what surprised you, or what you'd carry forward. Be honest — interviewers love self-awareness.
+              </div>
+            </li>
+            <li class="learning-item">
+              <span class="learning-num">02</span>
+              <div class="learning-text">
+                <strong>Another reflection</strong>
+                Maybe you'd test earlier, involve engineers sooner, or spend more time on the edge cases.
+              </div>
+            </li>
+            <li class="learning-item">
+              <span class="learning-num">03</span>
+              <div class="learning-text">
+                <strong>What you'd keep</strong>
+                Something that worked really well that you'll bring to every project going forward.
+              </div>
+            </li>
+          </ul>
+        </div>
+        <!-- ✏️ REPLACE: a sketch, photo, or diagram from your process -->
+        <div class="sketch-box tall">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#1a1a14" stroke-linecap="round">
+            <path d="M10 38 L24 10 L38 38Z" stroke-width="2"/>
+            <line x1="24" y1="24" x2="24" y2="32" stroke-width="2"/>
+            <circle cx="24" cy="35" r="1.5" fill="#1a1a14" stroke="none"/>
+          </svg>
+          <span class="box-label">Process photo / retrospective sketch</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       NEXT PROJECT NAV
+  ══════════════════════════════════════════════════ -->
+  <div class="project-nav" style="border-top: 2px solid var(--ink);">
+    <!-- ✏️ EDIT: link to prev/next projects -->
+    <a href="#" class="proj-nav-item">
+      <span class="proj-nav-dir">← Previous project</span>
+      <span class="proj-nav-name">Wanderlust Camp</span>
+      <span class="proj-nav-sub">Travel Booking App</span>
+    </a>
+    <a href="#" class="proj-nav-item next">
+      <span class="proj-nav-dir">Next project →</span>
+      <span class="proj-nav-name">Bloom &amp; Co.</span>
+      <span class="proj-nav-sub">Plant Shop Redesign</span>
+    </a>
+  </div>
+
+  <!-- ── FOOTER ───────────────────────────────────────── -->
+  <footer>
+    <a href="mailto:jkfrawleyy@gmail.com" class="footer-item">
+      <span>✉</span> jkfrawleyy@gmail.com
+    </a>
+    <a href="#" class="footer-item">
+      <span>🌐</span> @jessfrawley
+    </a>
+  </footer>
+
+</body>
+</html>
